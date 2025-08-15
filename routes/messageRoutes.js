@@ -9,7 +9,7 @@ router.get("/:user1Id/:user2Id", authMiddleware, async (req, res) => {
     try {
         const { user1Id, user2Id } = req.params;
 
-        const messages = await Message.find({
+        const messages = await Message.find({ 
             $or: [
                 { "sender": user1Id, "receiver": user2Id },
                 { "sender": user2Id, "receiver": user1Id }
